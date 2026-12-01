@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Abbas Kapasi — BCA student, creative learner and aspiring IT professional from Bhavnagar, Gujarat.">
+  <title>Abbas Kapasi — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#f4f1ea; --paper2:#ebe7dd; --ink:#17221e; --muted:#69736c;
+      --green:#1e5947; --lime:#c9e36b; --orange:#e58c58; --line:rgba(23,34,30,.14);
+      --white:#fffefa; --shadow:0 18px 50px rgba(28,42,35,.10);
+      --nav-h:76px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+    body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1160px,90%);margin:auto}
+    .mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:1.7px;font-size:.72rem}
+    .navbar{height:var(--nav-h);position:sticky;top:0;z-index:50;background:rgba(244,241,234,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:800;font-size:1.08rem;letter-spacing:-.8px}
+    .brand span{color:var(--green)}
+    .nav-links{list-style:none;display:flex;align-items:center;gap:27px;color:#59635d;font-size:.86rem;font-weight:700}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--green)}
+    .nav-cta{background:var(--green);color:white;padding:10px 17px;border-radius:5px}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:5px;padding:8px 11px;color:var(--ink);font-size:1.2rem}
+    section{padding:104px 0;scroll-margin-top:var(--nav-h)}
+    .hero{padding:76px 0 92px;min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;position:relative;overflow:hidden}
+    .hero::after{content:"AK";position:absolute;right:-.03em;bottom:-.34em;font-family:"Playfair Display",serif;font-size:clamp(15rem,34vw,33rem);line-height:1;color:rgba(30,89,71,.045);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:70px;position:relative;z-index:1}
+    .kicker{display:flex;align-items:center;gap:12px;color:var(--green);font-weight:800}
+    .kicker::before{content:"";width:35px;height:2px;background:var(--orange)}
+    h1{font-size:clamp(3.2rem,7.5vw,6.7rem);line-height:.99;letter-spacing:-5px;margin:24px 0 22px;font-weight:800}
+    h1 em{font-family:"Playfair Display",serif;color:var(--green);font-weight:600}
+    .role{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:700;min-height:38px}
+    .role span{color:var(--green)}
+    .intro{max-width:610px;color:var(--muted);margin:20px 0 30px;font-size:1rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:5px;font-weight:800;font-size:.88rem;transition:transform .2s,background .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .btn-dark{background:var(--green);color:white}
+    .btn-outline{border:1px solid var(--line);background:transparent}
+    .profile-wrap{justify-self:end;width:min(100%,360px);position:relative}
+    .profile-frame{background:var(--green);padding:13px 13px 58px;transform:rotate(2deg);box-shadow:var(--shadow);position:relative}
+    .portrait{aspect-ratio:4/5;background:linear-gradient(145deg,#d5d0c2,#aab7a9);overflow:hidden;position:relative}
+    .portrait img{width:100%;height:100%;object-fit:cover}
+    .portrait-fallback{height:100%;display:grid;place-items:center;color:rgba(23,34,30,.6);font-family:"Playfair Display",serif;font-size:5rem}
+    .profile-caption{position:absolute;left:22px;bottom:15px;color:#fff;font-size:.82rem;font-weight:700}
+    .stamp{position:absolute;right:-25px;top:24px;background:var(--lime);width:95px;height:95px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.67rem;font-weight:800;line-height:1.3;transform:rotate(10deg);box-shadow:0 8px 25px rgba(0,0,0,.12)}
+    .scroll-hint{display:flex;align-items:center;gap:12px;color:var(--muted);margin-top:48px}
+    .scroll-hint i{display:block;width:38px;height:1px;background:var(--orange)}
+    .section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+    .section-index{color:var(--green);margin-bottom:10px}
+    h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-2px}
+    .section-desc{max-width:430px;color:var(--muted);font-size:.92rem}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+    .paper-card{background:var(--white);border:1px solid var(--line);padding:34px;border-radius:8px;box-shadow:0 8px 28px rgba(28,42,35,.04)}
+    .about-copy{font-size:1.04rem;color:#526057}
+    .about-copy strong{color:var(--ink)}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fact{background:var(--paper2);padding:20px;border-radius:6px;min-height:116px}
+    .fact b{display:block;font-size:1.2rem;color:var(--green);margin-bottom:5px}
+    .fact span{font-size:.78rem;color:var(--muted)}
+    .mindset{margin-top:18px;padding:19px 22px;background:var(--green);color:#fff;border-radius:6px}
+    .mindset p{color:rgba(255,255,255,.78);font-size:.88rem;margin-top:6px}
+    .skills-section{background:var(--green);color:white}
+    .skills-section .section-index{color:var(--lime)}
+    .skills-section .section-desc{color:rgba(255,255,255,.68)}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .skill{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);padding:22px;border-radius:6px}
+    .skill-head{display:flex;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:13px}
+    .skill-head span:last-child{color:var(--lime);font-family:"DM Mono",monospace;font-size:.8rem}
+    .bar{height:6px;background:rgba(255,255,255,.16);border-radius:10px;overflow:hidden}
+    .bar i{display:block;width:0;height:100%;background:var(--lime);border-radius:10px;transition:width 1s ease}
+    .tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}
+    .tool-chip{border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:3px;color:rgba(255,255,255,.85);font-size:.78rem}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .project{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:25px;min-height:270px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .project:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(30,89,71,.35)}
+    .project-num{font-family:"DM Mono",monospace;color:var(--orange);font-size:.78rem;margin-bottom:26px}
+    .project-icon{font-size:1.7rem;margin-bottom:13px}
+    .project h3{font-size:1.12rem;margin-bottom:10px}
+    .project p{font-size:.86rem;color:var(--muted);flex:1}
+    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}
+    .tag{font-family:"DM Mono",monospace;font-size:.65rem;padding:5px 8px;background:#edf1e9;color:var(--green);border-radius:3px}
+    .education{background:var(--paper2)}
+    .timeline{border-left:1px solid rgba(30,89,71,.35);margin-left:8px;padding-left:28px;display:grid;gap:28px}
+    .timeline-item{position:relative}
+    .timeline-item::before{content:"";position:absolute;left:-34px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px var(--paper2)}
+    .timeline-item h3{font-size:1.05rem}
+    .timeline-item .meta{font-family:"DM Mono",monospace;color:var(--green);font-size:.72rem;margin:5px 0 8px}
+    .timeline-item p{color:var(--muted);font-size:.88rem}
+    .contact-panel{background:var(--green);color:white;padding:clamp(28px,5vw,58px);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .contact-panel h2{font-size:clamp(2.4rem,5vw,4.5rem)}
+    .contact-panel p{color:rgba(255,255,255,.72);margin-top:15px;max-width:440px}
+    .contact-list{display:grid;gap:11px}
+    .contact-item{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid rgba(255,255,255,.22);border-radius:5px;transition:background .2s,transform .2s}
+    .contact-item:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}
+    .contact-icon{width:38px;height:38px;background:var(--lime);color:var(--ink);display:grid;place-items:center;border-radius:4px;font-weight:900}
+    .contact-item small{display:block;color:rgba(255,255,255,.65);font-size:.72rem}
+    footer{padding:27px 0;color:var(--muted);font-size:.78rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){
+      .hero-grid{grid-template-columns:1fr .72fr;gap:35px}
+      .projects-grid{grid-template-columns:1fr 1fr}
+      .contact-panel{grid-template-columns:1fr}
+      section{padding:82px 0}
+    }
+    @media(max-width:650px){
+      :root{--nav-h:66px}
+      .menu-btn{display:block}
+      .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}
+      .nav-links.open{display:flex}
+      .nav-cta{display:inline-block;text-align:center}
+      .hero{padding:60px 0 75px}
+      .hero-grid{grid-template-columns:1fr;gap:40px}
+      h1{letter-spacing:-3px}
+      .profile-wrap{justify-self:center;width:min(75%,310px)}
+      .section-top{display:block}
+      .section-desc{margin-top:15px}
+      .about-grid,.skills-grid,.projects-grid{grid-template-columns:1fr}
+      .paper-card{padding:24px}
+      .facts{grid-template-columns:1fr 1fr}
+      .contact-panel{padding:27px}
+      section{padding:72px 0}
+      .scroll-hint{margin-top:35px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">ABBAS<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li><li><a class="nav-cta" href="#contact">Let's Talk ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker mono">BCA Student · Bhavnagar, India</div>
+          <h1>Curious mind.<br><em>Creative</em> builder.</h1>
+          <div class="role">I'm Abbas — <span id="typing">BCA Student</span></div>
+          <p class="intro">I enjoy exploring technology, creative design and the process of turning ideas into useful digital experiences. I'm learning, building and improving one step at a time.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="#projects">Explore my work <span>↗</span></a>
+            <a class="btn btn-outline" href="#contact">Contact me</a>
+          </div>
+          <div class="scroll-hint mono"><i></i> Scroll to explore</div>
+        </div>
+        <div class="profile-wrap">
+          <div class="profile-frame">
+            <div class="portrait">
+              <!-- Put your own image beside this HTML file and name it profile.jpg -->
+              <img src="profile.jpg" alt="Abbas Kapasi" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'">
+              <div class="portrait-fallback" id="photoFallback" style="display:none">AK</div>
+            </div>
+            <div class="profile-caption">Abbas Kapasi · Portfolio</div>
+          </div>
+          <div class="stamp">LEARN<br>BUILD<br>REPEAT ✳</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="section-top">
+          <div><div class="section-index mono">01 / About</div><h2>A little<br>about me.</h2></div>
+          <p class="section-desc">A student with a practical mindset, a creative side and a genuine interest in technology.</p>
+        </div>
+        <div class="about-grid">
+          <div class="paper-card about-copy">
+            <p>I'm currently pursuing a <strong>Bachelor of Computer Applications (BCA)</strong>. I like exploring computer technologies, improving my digital skills and creating clean, user-friendly experiences.</p>
+            <br>
+            <p>Along with my studies, I bring <strong>four years of experience in the sales department</strong>, which has helped me build communication skills and understand people-focused work. My goal is to keep learning and grow into a skilled IT professional.</p>
+          </div>
+          <div>
+            <div class="facts">
+              <div class="fact"><b>BCA</b><span>Currently pursuing</span></div>
+              <div class="fact"><b>4 Years</b><span>Sales department experience</span></div>
+              <div class="fact"><b>Bhavnagar</b><span>Gujarat, India</span></div>
+              <div class="fact"><b>Curious</b><span>Always learning new things</span></div>
+            </div>
+            <div class="mindset"><div class="mono">My mindset</div><p>Stay curious, think creatively, keep improving and turn challenges into opportunities.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="wrap reveal">
+        <div class="section-top">
+          <div><div class="section-index mono">02 / Capabilities</div><h2>Skills I'm<br>growing.</h2></div>
+          <p class="section-desc">A snapshot of my current strengths. These percentages are self-assessments and can be adjusted as I progress.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill"><div class="skill-head"><span>Canva Design</span><span>85%</span></div><div class="bar"><i data-width="85%"></i></div></div>
+          <div class="skill"><div class="skill-head"><span>MS Office</span><span>80%</span></div><div class="bar"><i data-width="80%"></i></div></div>
+          <div class="skill"><div class="skill-head"><span>AI Tools</span><span>75%</span></div><div class="bar"><i data-width="75%"></i></div></div>
+          <div class="skill"><div class="skill-head"><span>Communication</span><span>80%</span></div><div class="bar"><i data-width="80%"></i></div></div>
+        </div>
+        <div class="tools">
+          <span class="tool-chip">HTML & CSS</span><span class="tool-chip">JavaScript</span>
+          <span class="tool-chip">Python</span><span class="tool-chip">PHP & MySQL</span>
+          <span class="tool-chip">Java</span><span class="tool-chip">SQL</span>
+        </div>
+        <p style="margin-top:12px;color:rgba(255,255,255,.58);font-size:.72rem">Technologies I'm exploring through learning and practice.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap reveal">
+        <div class="section-top">
+          <div><div class="section-index mono">03 / Selected work</div><h2>Things I've<br>been building.</h2></div>
+          <p class="section-desc">A few learning projects and creative experiments. Add your live project links when they are published.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project"><div class="project-num">PROJECT / 01</div><div class="project-icon">✳</div><h3>Personal Portfolio</h3><p>A responsive website to introduce my background, share my skills and make it easy to connect with me.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+          <article class="project"><div class="project-num">PROJECT / 02</div><div class="project-icon">▧</div><h3>Creative Design Collection</h3><p>Social media creatives, posters and presentation designs created to practise visual communication.</p><div class="tags"><span class="tag">Canva</span><span class="tag">Design</span></div></article>
+          <article class="project"><div class="project-num">PROJECT / 03</div><div class="project-icon">⌘</div><h3>Student Registration Form</h3><p>A student form concept for collecting information with clear fields, validation and a simple interface.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Forms</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap reveal">
+        <div class="section-top">
+          <div><div class="section-index mono">04 / Learning journey</div><h2>Education &<br>background.</h2></div>
+          <p class="section-desc">The foundation I'm building as I work towards a future in the IT field.</p>
+        </div>
+        <div class="paper-card">
+          <div class="timeline">
+            <div class="timeline-item"><h3>Bachelor of Computer Applications (BCA)</h3><div class="meta">Currently pursuing</div><p>Studying computer applications and developing knowledge of programming, databases and information technology.</p></div>
+            <div class="timeline-item"><h3>Higher Secondary (12th)</h3><div class="meta">2024 · Panchshil School, Babra</div><p>Completed higher secondary education.</p></div>
+            <div class="timeline-item"><h3>Secondary (10th)</h3><div class="meta">2022 · Panchshil School, Babra</div><p>Completed secondary education.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap reveal">
+        <div class="contact-panel">
+          <div><div class="mono" style="color:var(--lime);margin-bottom:16px">05 / Get in touch</div><h2>Let's create<br>something good.</h2><p>Have an opportunity, idea or project in mind? I'd be happy to connect and hear from you.</p></div>
+          <div class="contact-list">
+            <a class="contact-item" href="https://www.instagram.com/abbas_kapasi_786/" target="_blank" rel="noopener noreferrer"><span class="contact-icon">◎</span><span><strong>Instagram</strong><small>@abbas_kapasi_786</small></span></a>
+            <a class="contact-item" href="https://wa.me/919974747946" target="_blank" rel="noopener noreferrer"><span class="contact-icon">↗</span><span><strong>WhatsApp</strong><small>Send me a message</small></span></a>
+            <div class="contact-item"><span class="contact-icon">⌖</span><span><strong>Location</strong><small>Bhavnagar, Gujarat, India</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Abbas Kapasi. Built with curiosity.</span><span class="mono">Learn · Build · Repeat</span></div></footer>
+
+  <script>
+    // Small typing effect
+    const roles = ["BCA Student", "Creative Learner", "Aspiring IT Professional"];
+    const typing = document.getElementById("typing");
+    let roleIndex = 0, letter = 0, deleting = false;
+    function typeRole() {
+      const word = roles[roleIndex];
+      typing.textContent = word.slice(0, letter);
+      if (!deleting && letter < word.length) { letter++; setTimeout(typeRole, 85); }
+      else if (deleting && letter > 0) { letter--; setTimeout(typeRole, 38); }
+      else { deleting = !deleting; if (!deleting) roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeRole, 850); }
+    }
+    typeRole();
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+
+    // Lightweight reveal + skill bars, observed once for performance
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        entry.target.querySelectorAll(".bar i").forEach(bar => bar.style.width = bar.dataset.width);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Highlight the current navigation section
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(section => navObserver.observe(section));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
